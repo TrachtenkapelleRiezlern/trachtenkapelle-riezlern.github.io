@@ -109,5 +109,112 @@
     "kategorie": "kirchliches",
     "uhrzeit": "10:00",
     "ort": "Kirche Riezlern"
+  },
+  {
+    "id": "2027_05_27_Fronleichnam",
+    "titel": "Fronleichnam",
+    "datum": "2027-05-27",
+    "kategorie": "kirchliches",
+    "uhrzeit": "10:00",
+    "ort": "Kirche Riezlern"
+  },
+  {
+    "id": "2027_06_05_70_Jahre_Landestrachtenverband",
+    "titel": "70 Jahre Landestrachtenverband",
+    "datum": "2027-06-05",
+    "kategorie": "fest",
+    "uhrzeit": "10:00",
+    "ort": "Schnifis",
+    "beschreibung": "Trachtenumzug zur Jubliäumsfeier des Landestrachtenverbands"
+  },
+  {
+    "id": "2027_06_17_Sommerkonzert",
+    "titel": "Sommerkonzert",
+    "datum": "2027-06-17",
+    "kategorie": "konzert",
+    "uhrzeit": "20:00",
+    "ort": "Gemeindeplatz"
+  },
+  {
+    "id": "2027_06_26_Musik_in_Bewegung",
+    "titel": "Musik in Bewegung",
+    "datum": "2027-06-26",
+    "kategorie": "fest",
+    "uhrzeit": "10:00",
+    "ort": "ImmoAgentur Stadion, Bregenz",
+    "beschreibung": "Marschmusikwettbewerb \"Musik in Bewegung\"\" im ImmoAgentur Stadion in Bregenz\""
+  },
+  {
+    "id": "2027_07_01_Sommerkonzert",
+    "titel": "Sommerkonzert",
+    "datum": "2027-07-01",
+    "kategorie": "konzert",
+    "uhrzeit": "20:00",
+    "ort": "Gemeindeplatz"
+  },
+  {
+    "id": "2027_07_03_Feuerwehrfest",
+    "titel": "Feuerwehrfest",
+    "datum": "2027-07-03",
+    "kategorie": "fest",
+    "uhrzeit": "20:00",
+    "ort": "Gemeindeplatz",
+    "beschreibung": "Ausweichtermin 10.07."
+  },
+  {
+    "id": "2027_07_15_Sommerkonzert",
+    "titel": "Sommerkonzert",
+    "datum": "2027-07-15",
+    "kategorie": "konzert",
+    "uhrzeit": "20:00",
+    "ort": "Gemeindeplatz"
+  },
+  {
+    "id": "2027_07_29_Sommerkonzert",
+    "titel": "Sommerkonzert",
+    "datum": "2027-07-29",
+    "kategorie": "konzert",
+    "uhrzeit": "20:00",
+    "ort": "Gemeindeplatz"
+  },
+  {
+    "id": "2027_08_12_Sommerkonzert",
+    "titel": "Sommerkonzert",
+    "datum": "2027-08-12",
+    "kategorie": "konzert",
+    "uhrzeit": "20:00",
+    "ort": "Gemeindeplatz"
+  },
+  {
+    "id": "2027_08_15_Tag_der_Blasmusik",
+    "titel": "Tag der Blasmusik",
+    "datum": "2027-08-15",
+    "kategorie": "fest",
+    "uhrzeit": "08:00",
+    "ort": "Riezlern"
+  },
+  {
+    "id": "2027_08_26_Sommerkonzert",
+    "titel": "Sommerkonzert",
+    "datum": "2027-08-26",
+    "kategorie": "konzert",
+    "uhrzeit": "20:00",
+    "ort": "Gemeindeplatz"
+  },
+  {
+    "id": "2027_09_09_Sommerkonzert",
+    "titel": "Sommerkonzert",
+    "datum": "2027-09-09",
+    "kategorie": "konzert",
+    "uhrzeit": "20:00",
+    "ort": "Gemeindeplatz"
+  },
+  {
+    "id": "2027_09_23_Sommerkonzert",
+    "titel": "Sommerkonzert",
+    "datum": "2027-09-23",
+    "kategorie": "konzert",
+    "uhrzeit": "20:00",
+    "ort": "Gemeindeplatz"
   }
 ]
