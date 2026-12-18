@@ -7,6 +7,16 @@
   ],
   "rueckblicke": [
     {
+      "ordner": "2026_adventskonzert",
+      "titel": "Adventskonzert 2026",
+      "datum": "2026-11-29",
+      "kategorie": "Konzerte",
+      "tags": [],
+      "beschreibung": "Adventkonzert mit der Trachtenkapelle Riezlern, der Chorgemeinschaft und dem Kinderchor Kleinwalsertal",
+      "cover": "bilder/ADV_00.jpg",
+      "bilder": 10
+    },
+    {
       "ordner": "2026_210_jahre",
       "titel": "210 Jahre Jubiläum",
       "datum": "2026-06-28",
