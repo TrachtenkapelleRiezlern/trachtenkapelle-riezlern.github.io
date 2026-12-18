@@ -1,7 +1,7 @@
 ---
 titel: Polizeiorchester eröffnet Jubiläumsjahr mit Benefizkonzert
 datum: 2016-04-29
-kategorie: Neuigkeiten
+kategorie: Vereinsleben
 tags: Jubiläum, Euregio
 beschreibung: Die Euregio via Salina nahm ihr diesjähriges Partner- und Sponsorentreffen zum Anlass, uns im Jubiläumsjahr ein besonderes Geschenk zu machen.
 ---

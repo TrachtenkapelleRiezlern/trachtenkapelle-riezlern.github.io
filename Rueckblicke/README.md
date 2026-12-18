@@ -26,7 +26,7 @@ Nach ein paar Minuten ist der Rückblick online. Mehr ist nicht nötig, insbeson
 |------|---------|-----------|
 | `titel` | ✓ | Überschrift |
 | `datum` | ✓ | `2026-11-29` oder nur `2026` |
-| `kategorie` | ✓ | `Konzerte`, `Feste`, `Ausflüge`, `Vereinsleben` oder `Neuigkeiten` |
+| `kategorie` | ✓ | `Konzerte`, `Feste`, `Ausflüge` oder `Vereinsleben` |
 | `tags` | | zusätzliche Schlagworte, mit Komma getrennt |
 | `beschreibung` | | eigener Kurztext; sonst wird der erste Absatz verwendet |
 | `detailbild` | | anderes großes Bild auf der Detailseite, z.B. `bilder/plakat.jpg` |

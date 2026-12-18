@@ -31,7 +31,7 @@ from urllib.parse import quote, unquote
 from markdown_it import MarkdownIt
 
 # Reihenfolge = Reihenfolge der Filter-Buttons auf der Website.
-KATEGORIEN = ["Konzerte", "Feste", "Ausflüge", "Vereinsleben", "Neuigkeiten"]
+KATEGORIEN = ["Konzerte", "Feste", "Ausflüge", "Vereinsleben"]
 
 PFLICHTFELDER = ["titel", "datum", "kategorie"]
 FELDER = PFLICHTFELDER + ["tags", "beschreibung", "detailbild", "status"]

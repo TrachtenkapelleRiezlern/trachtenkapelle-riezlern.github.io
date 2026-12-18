@@ -3,8 +3,7 @@
     "Konzerte",
     "Feste",
     "Ausflüge",
-    "Vereinsleben",
-    "Neuigkeiten"
+    "Vereinsleben"
   ],
   "rueckblicke": [
     {
@@ -204,7 +203,7 @@
       "ordner": "2016_euregio",
       "titel": "Polizeiorchester eröffnet Jubiläumsjahr mit Benefizkonzert",
       "datum": "2016-04-29",
-      "kategorie": "Neuigkeiten",
+      "kategorie": "Vereinsleben",
       "tags": [
         "Jubiläum",
         "Euregio"
