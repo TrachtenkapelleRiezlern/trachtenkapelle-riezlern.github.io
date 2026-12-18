@@ -6,7 +6,7 @@ kategorie: Konzerte
 
 Adventkonzert mit der Trachtenkapelle Riezlern, der Chorgemeinschaft und dem Kinderchor Kleinwalsertal
 
-![Adventskonzert Poster](bilder/ADV_00.png)
+![Adventskonzert Poster](bilder/ADV_00.jpg)
 
 ## Zwischen Dämmerung und Licht
 
