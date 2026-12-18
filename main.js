@@ -3,6 +3,7 @@
    ══════════════════════════════════════════════ */
 
 const TERMINE_INDEX  = 'Termine/index.json';
+const RUECKBLICKE_DATA = 'data/rueckblicke'; // erzeugt von python_scripts/build_rueckblicke.py
 const MAX_HERO_TERMINE = 5;
 const MAX_HOME_RUECKBLICKE = 6;
 
@@ -121,13 +122,6 @@ async function loadIndex(indexPath) {
   const res = await fetch(indexPath);
   if (!res.ok) throw new Error(`${indexPath} nicht gefunden (${res.status})`);
   return res.json();
-}
-
-async function loadMeta(ordner, base) {
-  const res = await fetch(`${base}/${ordner}/meta.json`);
-  if (!res.ok) throw new Error(`meta.json nicht gefunden für ${ordner}`);
-  const meta = await res.json();
-  return { ...meta, _ordner: ordner };
 }
 
 // ── TERMINE LOADER ───────────────────────────────────────────────────────────
@@ -300,22 +294,19 @@ function formatRueckblickDate(item) {
 function rueckblickAssetPath(memoryId, filePath) {
   if (!filePath) return 'images/logo.png';
   if (/^(https?:)?\/\//.test(filePath) || filePath.startsWith('/')) return filePath;
-  return `Rueckblicke/${memoryId}/${filePath}`;
+  return `Rueckblicke/${memoryId}/${filePath}`.split('/').map(encodeURIComponent).join('/');
 }
 
-function rueckblickCoverPath(memoryId) {
-  return `Rueckblicke/${memoryId}/cover.jpg`;
+function rueckblickTagList(item) {
+  return [item.kategorie, ...(item.tags || [])].filter(Boolean);
 }
 
 function rueckblickCard(item, isFirstInYear) {
-  const memoryId = item._ordner || item.id || '';
-  const image = rueckblickCoverPath(memoryId);
-  const href = `rueckblick.html?id=${encodeURIComponent(memoryId)}`;
-  const tags = Array.isArray(item.tags)
-    ? item.tags
-    : (item.rubrik ? [item.rubrik] : []);
-  const tagHtml = tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('');
-  const isCancelled = ['abgesagt', 'cancelled', 'canceled'].includes(String(item.status || '').toLowerCase());
+  const image = rueckblickAssetPath(item.ordner, item.cover);
+  const href = `rueckblick.html?id=${encodeURIComponent(item.ordner)}`;
+  const labels = item.bilder ? [...rueckblickTagList(item), 'Bilder'] : rueckblickTagList(item);
+  const tagHtml = renderRueckblickTags(labels);
+  const isCancelled = item.status === 'abgesagt';
 
   return `
     <article class="rueckblick-item${isFirstInYear ? ' year-start' : ''}" onclick="location.href='${escapeHtml(href)}'">
@@ -341,21 +332,9 @@ function rueckblickCard(item, isFirstInYear) {
   `;
 }
 
-function rueckblickTypeSummary(item) {
-  const parts = [];
-  if (item.inhalt || item.text) parts.push('Text');
-  if (item.concert) parts.push('Konzert');
-  const albumCount = item.albums?.length || 0;
-  if (albumCount === 1) parts.push('Bilder');
-  if (albumCount > 1) parts.push(`${albumCount} Alben`);
-  return parts.length ? parts.join(' · ') : 'Rückblick';
-}
-
 function rueckblickHomeCard(item) {
-  const memoryId = item._ordner || item.id || '';
-  const href = `rueckblick.html?id=${encodeURIComponent(memoryId)}`;
-  const tags = Array.isArray(item.tags) ? item.tags.slice(0, 2) : [];
-  const tagHtml = tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('');
+  const href = `rueckblick.html?id=${encodeURIComponent(item.ordner)}`;
+  const tagHtml = renderRueckblickTags(rueckblickTagList(item).slice(0, 2));
 
   const title = item.titel.replace(/\s\d\d\d\d\s?/g, ' ');
   const date = new Date(item.datum);
@@ -363,7 +342,7 @@ function rueckblickHomeCard(item) {
 
   return `
     <a href="${escapeHtml(href)}" class="g-item g-item-rueckblick">
-      <img src="${escapeHtml(rueckblickCoverPath(memoryId))}" alt="${escapeHtml(item.titel)}" loading="lazy"
+      <img src="${escapeHtml(rueckblickAssetPath(item.ordner, item.cover))}" alt="${escapeHtml(item.titel)}" loading="lazy"
            onerror="this.style.display='none'" />
       <div class="g-overlay">
         <div class="g-rueckblick-card">
@@ -383,15 +362,8 @@ async function initHomeRueckblicke() {
   if (!grid) return;
 
   try {
-    const index = await loadIndex('Rueckblicke/index.json');
-    const results = await Promise.allSettled(
-      index.map(e => loadMeta(e.ordner, 'Rueckblicke'))
-    );
-    const items = results
-      .filter(r => r.status === 'fulfilled')
-      .map(r => r.value)
-      .sort((a,b) => String(b.datum || '').localeCompare(String(a.datum || '')))
-      .slice(0, MAX_HOME_RUECKBLICKE);
+    const { rueckblicke } = await loadIndex(`${RUECKBLICKE_DATA}/index.json`);
+    const items = rueckblicke.slice(0, MAX_HOME_RUECKBLICKE);
 
     if (!items.length) {
       grid.innerHTML = '<div class="gallery-loading">Noch keine Rückblicke vorhanden.</div>';
@@ -405,63 +377,63 @@ async function initHomeRueckblicke() {
   }
 }
 
+function renderRueckblickTimeline(timeline, items) {
+  let lastYear = '';
+  timeline.innerHTML = items.map(item => {
+    const year = rueckblickYear(item);
+    const isFirstInYear = year !== lastYear;
+    lastYear = year;
+    return rueckblickCard(item, isFirstInYear);
+  }).join('') || '<div class="termine-empty">Noch keine Rückblicke vorhanden.</div>';
+}
+
+function initRueckblickeFilter(timeline, rueckblicke, kategorien) {
+  const filters = document.getElementById('rueckblickeFilters');
+  const used = kategorien.filter(k => rueckblicke.some(r => r.kategorie === k));
+
+  function apply(kategorie) {
+    filters.querySelectorAll('.filter-btn').forEach(btn => {
+      const active = btn.dataset.filter === kategorie;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active);
+    });
+    renderRueckblickTimeline(timeline, kategorie
+      ? rueckblicke.filter(r => r.kategorie === kategorie)
+      : rueckblicke);
+  }
+
+  filters.innerHTML = ['', ...used].map(k =>
+    `<button class="filter-btn" type="button" data-filter="${escapeHtml(k)}">${escapeHtml(k || 'Alle')}</button>`
+  ).join('');
+  filters.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    const kategorie = btn.dataset.filter;
+    // Auswahl in der Adresse merken, damit „Zurück“ und geteilte Links funktionieren.
+    history.replaceState(null, '', kategorie ? `#${encodeURIComponent(kategorie)}` : location.pathname);
+    apply(kategorie);
+  });
+
+  apply(used.find(k => `#${encodeURIComponent(k)}` === location.hash) || '');
+}
+
 async function initRueckblicke() {
   const timeline = document.getElementById('rueckblickeTimeline');
   if (!timeline) return;
 
   try {
-    const index = await loadIndex('Rueckblicke/index.json');
-    const results = await Promise.allSettled(
-      index.map(e => loadMeta(e.ordner, 'Rueckblicke'))
-    );
-    const items = results
-      .filter(r => r.status === 'fulfilled')
-      .map(r => r.value);
-    const sorted = items
-      .slice()
-      .sort((a,b) => String(b.datum || '').localeCompare(String(a.datum || '')));
-
-    document.getElementById('rueckblickeLoading')?.remove();
-
-    if (!sorted.length) {
-      timeline.innerHTML = '<div class="termine-empty">Noch keine Rückblicke vorhanden.</div>';
-      return;
-    }
-
-    let lastYear = '';
-    timeline.innerHTML = sorted.map(item => {
-      const year = rueckblickYear(item);
-      const isFirstInYear = year !== lastYear;
-      lastYear = year;
-      return rueckblickCard(item, isFirstInYear);
-    }).join('');
+    const { kategorien, rueckblicke } = await loadIndex(`${RUECKBLICKE_DATA}/index.json`);
+    initRueckblickeFilter(timeline, rueckblicke, kategorien);
   } catch (err) {
     console.warn('Rückblicke Ladefehler:', err.message);
-    document.getElementById('rueckblickeLoading')?.remove();
     timeline.innerHTML = '<div class="termine-empty">Rückblicke konnten nicht geladen werden.</div>';
+  } finally {
+    document.getElementById('rueckblickeLoading')?.remove();
   }
 }
 
 function renderRueckblickTags(tags = []) {
   return tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('');
-}
-
-function renderRueckblickText(meta, concert, includeConcertFallback = true) {
-  const explicitText = meta.inhalt || meta.text;
-  const concertText = includeConcertFallback ? (concert?.inhalt || concert?.beschreibung) : '';
-  const text = explicitText || concertText || '';
-  return text ? `<div class="artikel-text rueckblick-detail-text">${text}</div>` : '';
-}
-
-function renderRueckblickConcert(concert) {
-  if (!concert) return '';
-  return `
-    <section class="rueckblick-detail-block">
-      <div class="section-label">Konzert</div>
-      <h2>${escapeHtml(concert.titel || 'Konzert')}</h2>
-      ${concert.datum ? `<p class="rueckblick-detail-muted">${escapeHtml(concert.datum)}</p>` : ''}
-      ${concert.beschreibung ? `<p>${escapeHtml(concert.beschreibung)}</p>` : ''}
-    </section>`;
 }
 
 function renderRueckblickAlbum(album, memoryId, previewLimit = 8, bare = false) {
@@ -556,36 +528,24 @@ async function initRueckblickDetailPage() {
   }
 
   try {
-    const meta = await loadMeta(id, 'Rueckblicke');
-    const concertResult = meta.concert || null;
+    const meta = await loadIndex(`${RUECKBLICKE_DATA}/${encodeURIComponent(id)}.json`);
     const albums = (meta.albums || []).map((album, index) => ({
       ...album,
       _memoryId: id,
       _albumKey: `album-${index}`
     }));
     const title = meta.titel || id;
-    const detailImage = meta.detailbild
-      ? rueckblickAssetPath(id, meta.detailbild)
-      : rueckblickCoverPath(id);
-
     document.title = `${title} – Trachtenkapelle Riezlern`;
     document.getElementById('rueckblickDetailTitle').textContent = title;
     document.getElementById('rueckblickDetailDate').innerHTML = formatRueckblickDate(meta);
-    document.getElementById('rueckblickDetailTags').innerHTML = renderRueckblickTags(meta.tags || []);
+    document.getElementById('rueckblickDetailTags').innerHTML = renderRueckblickTags(rueckblickTagList(meta));
     document.getElementById('rueckblickDetailLead').textContent = meta.beschreibung || '';
 
-    const hasOwnText = !!(meta.inhalt || meta.text);
-    const hasConcert = !!concertResult;
-    const hasAlbums = albums.length > 0;
-    const concertOnly = !hasOwnText && hasConcert && !hasAlbums;
-    const textHtml = renderRueckblickText(meta, concertResult, concertOnly);
-    const concertHtml = concertOnly ? '' : renderRueckblickConcert(concertResult);
-    const albumOnly = !textHtml && !concertHtml && albums.length === 1;
+    const albumOnly = !meta.inhalt && albums.length === 1;
 
     content.innerHTML = `
-      <img class="rueckblick-detail-cover" src="${escapeHtml(detailImage)}" alt="${escapeHtml(title)}" loading="lazy" />
-      ${textHtml}
-      ${concertHtml}
+      ${meta.detailbild ? `<img class="rueckblick-detail-cover" src="${escapeHtml(rueckblickAssetPath(id, meta.detailbild))}" alt="${escapeHtml(title)}" />` : ''}
+      ${meta.inhalt ? `<div class="artikel-text rueckblick-detail-text">${meta.inhalt}</div>` : ''}
       ${albums.map(album => renderRueckblickAlbum(album, id, 8, albumOnly)).join('')}
     `;
 

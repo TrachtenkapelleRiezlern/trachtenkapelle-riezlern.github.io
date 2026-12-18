@@ -21,134 +21,48 @@ Die Inhalte liegen direkt im Repository – ohne CMS, Framework oder Server.
 ├── main.js                     ← Navigation und dynamisches Laden
 │
 ├── Rueckblicke/                ← Alle vergangenen Ereignisse / Erinnerungen
-│   ├── index.json              ← Liste der Rückblick-Ordner
+│   ├── README.md               ← Anleitung zum Schreiben
+│   ├── _vorlage/               ← Vorlage für neue Rückblicke
 │   └── 2025_adventskonzert/
-│       ├── meta.json           ← Text, Tags, Konzertinfos, Albumliste
+│       ├── text.md             ← Angaben und Text
 │       ├── cover.jpg           ← Vorschaubild / Titelbild
-│       ├── concert/            ← optionale Konzertbilder
-│       └── albums/             ← optionale Fotoalben dieses Rückblicks
+│       └── bilder/             ← Fotos, Unterordner werden zu Alben
 │
 ├── Termine/                    ← Termine, aus CSV/JSON generiert
 ├── data/
+│   ├── rueckblicke/            ← aus text.md generiert, nicht bearbeiten
 │   ├── termine.csv             ← Terminpflege
 │   └── musik.db                ← Musikarchiv-Datenbank
 ├── images/                     ← Allgemeine Bilder für Layout, Verein, Register …
 ├── python_scripts/
 │   ├── build_musik.py
+│   ├── build_rueckblicke.py
 │   ├── sync_termine.py
 │   └── compress_bilder.py
 └── .github/workflows/
     ├── build_musik.yml
+    ├── build_rueckblicke.yml
     └── github_workflow_sync.yml
 ```
 
 ## Rückblicke pflegen
 
-Ein Rückblick ist die zentrale Einheit für vergangene Inhalte. Er kann Text, Konzertinformationen und Bilder gemeinsam enthalten. Dadurch gibt es keine getrennten Besucher-Seiten mehr für „Aktuelles“, „Konzerte“ und „Alben“.
+**Anleitung zum Schreiben: [`Rueckblicke/README.md`](Rueckblicke/README.md)**
 
-### Neuen Rückblick anlegen
+Jeder Rückblick ist ein Ordner mit `text.md` und Fotos. `python_scripts/build_rueckblicke.py` erzeugt daraus die JSON-Dateien in `data/rueckblicke/`, die die Website lädt. Diese Dateien nicht von Hand bearbeiten. Auf GitHub passiert das bei jeder Änderung unter `Rueckblicke/` automatisch.
 
-1. Einen Ordner unter `Rueckblicke/` anlegen. Der Ordnername beginnt mit dem Jahr:
+Lokal bauen oder nur prüfen:
 
-```text
-Rueckblicke/2026_jahreskonzert_fantasie/
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r python_scripts/requirements.txt
+python3 python_scripts/build_rueckblicke.py
+python3 python_scripts/build_rueckblicke.py --check
 ```
 
-2. Den Ordner in `Rueckblicke/index.json` eintragen:
+Die erlaubten Kategorien und damit die Filter-Buttons stehen oben im Skript in `KATEGORIEN`.
 
-```json
-[
-  { "ordner": "2026_jahreskonzert_fantasie" }
-]
-```
-
-3. Im Ordner eine `meta.json` erstellen:
-
-```json
-{
-  "titel": "Jahreskonzert 2026 – Fantasie",
-  "datum": "2026-04-25",
-  "tags": ["Konzert", "Jahreskonzert"],
-  "beschreibung": "Unser Jahreskonzert 2026 unter dem Motto „Fantasie“.",
-  "detailbild": "concert/programm.jpg",
-  "inhalt": "<p>Hier steht der Rückblickstext.</p>",
-  "concert": {
-    "titel": "Jahreskonzert 2026 – Fantasie",
-    "datum": "2026",
-    "beschreibung": "Kurze Konzertinformation."
-  },
-  "albums": [
-    {
-      "titel": "Bilder vom Jahreskonzert",
-      "bilder": [
-        "albums/jahreskonzert/001.jpg",
-        "albums/jahreskonzert/002.jpg"
-      ]
-    }
-  ]
-}
-```
-
-### Wichtige Felder
-
-| Feld | Pflicht | Beschreibung |
-|------|---------|--------------|
-| `titel` | ✓ | Titel des Rückblicks |
-| `datum` | ✓ | `JJJJ-MM-TT` oder nur `JJJJ`; bestimmt die Sortierung |
-| `tags` | | sichtbare Schlagworte |
-| `beschreibung` | | kurzer Teaser für Übersicht und Detailseite |
-| `status` | | optional, z.B. `abgesagt`; zeigt in der Übersicht einen Stempel auf dem Bild |
-| `detailbild` | | optionales großes Bild auf der Detailseite; sonst wird `cover.jpg` verwendet |
-| `inhalt` / `text` | | eigener Rückblicktext; HTML ist erlaubt |
-| `concert` | | optionaler Konzertblock |
-| `albums` | | optionale Fotoalben, vollständig im Rückblick-Ordner |
-
-Das Titelbild eines Rückblicks heißt immer `cover.jpg` und liegt direkt im jeweiligen Rückblick-Ordner. Es wird in Übersichten und Karten verwendet. Mit `detailbild` kann optional ein anderes Bild für die Detailseite gewählt werden. Alle Datei-Pfade in `meta.json` sind relativ zum jeweiligen Rückblick-Ordner.
-
-### Beispiel für einen Artikeltext
-
-Für neue Rückblicke reicht meistens das Feld `inhalt`. Dort steht der eigentliche Artikel als HTML. Absätze werden mit `<p>...</p>` geschrieben, Zwischenüberschriften mit `<h2>...</h2>`.
-
-```json
-{
-  "titel": "Adventskonzert 2025",
-  "datum": "2025-11-30",
-  "tags": ["Konzert", "Advent"],
-  "beschreibung": "Ein stimmungsvoller Konzertabend in der Adventszeit.",
-  "inhalt": "<p>Am ersten Adventsonntag lud die Trachtenkapelle Riezlern zum Adventskonzert in die Pfarrkirche ein. In ruhiger Atmosphäre und bei Kerzenschein standen besinnliche Melodien, feine Solostellen und vertraute Klänge im Mittelpunkt.</p><p>Kapellmeisterin und Musikantinnen und Musikanten gestalteten ein Programm, das bewusst Raum zum Zuhören ließ. Zwischen festlichen Bläserklängen und leisen Momenten entstand ein Abend, der viele Besucherinnen und Besucher auf die Adventszeit einstimmte.</p><p>Ein herzliches Vergelt’s Gott gilt allen, die gekommen sind, sowie allen Helferinnen und Helfern rund um Vorbereitung, Aufbau und Organisation.</p>",
-  "concert": {
-    "titel": "Adventskonzert 2025",
-    "datum": "2025",
-    "beschreibung": "Adventskonzert in der Pfarrkirche Riezlern"
-  },
-  "albums": [
-    {
-      "titel": "Bilder vom Adventskonzert",
-      "bilder": [
-        "albums/adventskonzert/001.jpg",
-        "albums/adventskonzert/002.jpg"
-      ]
-    }
-  ]
-}
-```
-
-### Fotoalben
-
-Fotoalben liegen direkt im Rückblick:
-
-```text
-Rueckblicke/2016_bezirksmusikfest/
-  albums/
-    2016_BMF_Samstag/
-      titel.jpg
-      BMF_Samstag_001.jpg
-      BMF_Samstag_002.jpg
-```
-
-Die Bilder eines Albums werden in der `bilder`-Liste des jeweiligen Album-Eintrags gepflegt. Separate `id`-Felder oder `index.json`-Dateien innerhalb der Album-Ordner werden nicht benötigt.
-
-Auf der Detailseite werden zunächst einige Fotos angezeigt. Bei größeren Alben erscheint ein Button, um die restlichen Bilder nachzuladen.
+Die leere Datei `.nojekyll` muss bleiben: ohne sie würde GitHub Pages die `text.md`-Dateien selbst verarbeiten.
 
 ## Termine pflegen
 

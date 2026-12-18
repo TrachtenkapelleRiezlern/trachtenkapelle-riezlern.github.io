@@ -1,0 +1,23 @@
+{
+  "titel": "Fotoshooting Kanzelwand",
+  "datum": "2023",
+  "kategorie": "Vereinsleben",
+  "tags": [
+    "Fotoshooting"
+  ],
+  "beschreibung": "Neue Bilder der Trachtenkapelle vor der Kulisse der Kanzelwand.",
+  "detailbild": "cover.jpg",
+  "inhalt": "",
+  "albums": [
+    {
+      "titel": "Bilder",
+      "bilder": [
+        "bilder/561A0137.jpg",
+        "bilder/561A0215.jpg",
+        "bilder/561A0223.jpg",
+        "bilder/561A0228.jpg",
+        "bilder/gallery_04.jpg"
+      ]
+    }
+  ]
+}

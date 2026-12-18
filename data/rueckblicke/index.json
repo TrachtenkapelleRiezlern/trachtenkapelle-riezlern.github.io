@@ -1,0 +1,291 @@
+{
+  "kategorien": [
+    "Konzerte",
+    "Feste",
+    "Ausflüge",
+    "Vereinsleben",
+    "Neuigkeiten"
+  ],
+  "rueckblicke": [
+    {
+      "ordner": "2026_210_jahre",
+      "titel": "210 Jahre Jubiläum",
+      "datum": "2026-06-28",
+      "kategorie": "Feste",
+      "tags": [],
+      "beschreibung": "Bilder zur Jubiläumsfeier 210 Jahre Trachtenkapelle Riezlern im neu eröffneten Walserpark in Riezlern.",
+      "cover": "cover.jpg",
+      "bilder": 56
+    },
+    {
+      "ordner": "2026_jahreskonzert_traum",
+      "titel": "Jahreskonzert 2026 – Der große Traum",
+      "datum": "2026-04-25",
+      "kategorie": "Konzerte",
+      "tags": [
+        "Jahreskonzert"
+      ],
+      "beschreibung": "Unser Jahreskonzert 2026 unter dem Motto „Der große Traum“.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2026_ehrung",
+      "titel": "Ehrung für 25 Jahre aktive Mitgliedschaft",
+      "datum": "2026-03-21",
+      "kategorie": "Vereinsleben",
+      "tags": [
+        "Ehrung",
+        "VBV"
+      ],
+      "beschreibung": "Katrin Berchtold, Thomas Berchtold und Roman Edlinger wurden vom Vorarlberger Blasmusikverband für 25 Jahre aktive Mitgliedschaft ausgezeichnet.",
+      "cover": "cover.jpg",
+      "bilder": 3
+    },
+    {
+      "ordner": "2025_adventskonzert",
+      "titel": "Adventskonzert 2025",
+      "datum": "2025-11-30",
+      "kategorie": "Konzerte",
+      "tags": [
+        "Advent"
+      ],
+      "beschreibung": "Stimmungsvolles Konzert mit besinnlichen und festlichen Klängen zum Innehalten und Genießen.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2025_konzert_fantasie",
+      "titel": "Jahreskonzert 2025 – Fantasie",
+      "datum": "2025-05-10",
+      "kategorie": "Konzerte",
+      "tags": [
+        "Jahreskonzert"
+      ],
+      "beschreibung": "Fantasie Jahreskonzert 2025.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2024_jahreskonzert_momentaufnahmen",
+      "titel": "Jahreskonzert 2024 – Momentaufnahmen",
+      "datum": "2024-05-04",
+      "kategorie": "Konzerte",
+      "tags": [
+        "Jahreskonzert"
+      ],
+      "beschreibung": "Momentaufnahmen an unserem Jahreskonzert 2024.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2023_fotoshooting_kanzelwand",
+      "titel": "Fotoshooting Kanzelwand",
+      "datum": "2023",
+      "kategorie": "Vereinsleben",
+      "tags": [
+        "Fotoshooting"
+      ],
+      "beschreibung": "Neue Bilder der Trachtenkapelle vor der Kulisse der Kanzelwand.",
+      "cover": "cover.jpg",
+      "bilder": 5
+    },
+    {
+      "ordner": "2022_wunschkonzert",
+      "titel": "Wunschkonzert",
+      "datum": "2022-03-26",
+      "kategorie": "Konzerte",
+      "tags": [],
+      "beschreibung": "Ein Konzertabend mit Wunschprogramm.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2020_wanderkonzert",
+      "titel": "Wanderkonzert",
+      "datum": "2020-10-24",
+      "kategorie": "Konzerte",
+      "tags": [],
+      "status": "abgesagt",
+      "beschreibung": "Aufgrund der Corona Pandemie musste das Konzert abgesagt werden.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2020_tag_der_blasmusik",
+      "titel": "Tag der Blasmusik 2020",
+      "datum": "2020-08-15",
+      "kategorie": "Vereinsleben",
+      "tags": [],
+      "beschreibung": "Ein Rückblick auf den Tag der Blasmusik.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2020_75_jahre_frieden",
+      "titel": "75 Jahre Frieden",
+      "datum": "2020-03-21",
+      "kategorie": "Konzerte",
+      "tags": [
+        "Gedenken"
+      ],
+      "status": "abgesagt",
+      "beschreibung": "Aufgrund der Corona Pandemie musste das Konzert abgesagt werden.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2020_sommerkonzerte",
+      "titel": "Sommerkonzerte 2020",
+      "datum": "2020",
+      "kategorie": "Konzerte",
+      "tags": [
+        "Sommerkonzerte"
+      ],
+      "beschreibung": "Bilder und Eindrücke aus den Sommerkonzerten.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2019_vier_elemente",
+      "titel": "Die 4 Elemente",
+      "datum": "2019-06-15",
+      "kategorie": "Konzerte",
+      "tags": [],
+      "beschreibung": "Ein Konzertprogramm rund um die vier Elemente.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2019_kinderkonzert",
+      "titel": "Kinderkonzert",
+      "datum": "2019-03-16",
+      "kategorie": "Konzerte",
+      "tags": [
+        "Jugend"
+      ],
+      "beschreibung": "Musik für junge Ohren und neugierige Zuhörerinnen und Zuhörer.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2018_kontaktaufnahme",
+      "titel": "konTAKTaufnahme",
+      "datum": "2018-05-05",
+      "kategorie": "Konzerte",
+      "tags": [],
+      "beschreibung": "Ein Konzertabend unter dem Motto „konTAKTaufnahme“.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2018_alphornfestival",
+      "titel": "Alphornfestival",
+      "datum": "2018",
+      "kategorie": "Feste",
+      "tags": [
+        "Alphorn"
+      ],
+      "beschreibung": "Bilder vom Alphornfestival 2018.",
+      "cover": "cover.jpg",
+      "bilder": 15
+    },
+    {
+      "ordner": "2017_lets_dance",
+      "titel": "Let's Dance",
+      "datum": "2017-06-10",
+      "kategorie": "Konzerte",
+      "tags": [],
+      "beschreibung": "Ein Konzertabend mit tänzerischem Schwung.",
+      "cover": "cover.jpg",
+      "bilder": 0
+    },
+    {
+      "ordner": "2016_euregio",
+      "titel": "Polizeiorchester eröffnet Jubiläumsjahr mit Benefizkonzert",
+      "datum": "2016-04-29",
+      "kategorie": "Neuigkeiten",
+      "tags": [
+        "Jubiläum",
+        "Euregio"
+      ],
+      "beschreibung": "Die Euregio via Salina nahm ihr diesjähriges Partner- und Sponsorentreffen zum Anlass, uns im Jubiläumsjahr ein besonderes Geschenk zu machen.",
+      "cover": "cover.jpg",
+      "bilder": 1
+    },
+    {
+      "ordner": "2016_bezirksmusikfest",
+      "titel": "Bezirksmusikfest 2016",
+      "datum": "2016",
+      "kategorie": "Feste",
+      "tags": [],
+      "beschreibung": "Vier Tage Bezirksmusikfest in Bildern.",
+      "cover": "cover.jpg",
+      "bilder": 474
+    },
+    {
+      "ordner": "2015_fotoshooting_eberlehof",
+      "titel": "Fotoshooting Eberlehof",
+      "datum": "2015",
+      "kategorie": "Vereinsleben",
+      "tags": [
+        "Fotoshooting"
+      ],
+      "beschreibung": "Portraits und Gruppenbilder der Trachtenkapelle.",
+      "cover": "cover.jpg",
+      "bilder": 66
+    },
+    {
+      "ordner": "2015_bundesmusikfest_wien",
+      "titel": "Bundesmusikfest Wien",
+      "datum": "2015",
+      "kategorie": "Ausflüge",
+      "tags": [],
+      "beschreibung": "Bilder vom Bundesmusikfest in Wien.",
+      "cover": "cover.jpg",
+      "bilder": 107
+    },
+    {
+      "ordner": "2013_tag_der_blasmusik",
+      "titel": "Tag der Blasmusik 2013",
+      "datum": "2013-08-15",
+      "kategorie": "Vereinsleben",
+      "tags": [],
+      "beschreibung": "Bilder vom Tag der Blasmusik.",
+      "cover": "cover.jpg",
+      "bilder": 133
+    },
+    {
+      "ordner": "2013_sommerkonzerte",
+      "titel": "Sommerkonzerte 2013",
+      "datum": "2013",
+      "kategorie": "Konzerte",
+      "tags": [
+        "Sommerkonzerte"
+      ],
+      "beschreibung": "Sommerliche Konzertmomente aus dem Jahr 2013.",
+      "cover": "cover.jpg",
+      "bilder": 65
+    },
+    {
+      "ordner": "2013_musikfest_lech",
+      "titel": "Musikfest Lech",
+      "datum": "2013",
+      "kategorie": "Ausflüge",
+      "tags": [],
+      "beschreibung": "Bilder vom Musikfest in Lech.",
+      "cover": "cover.jpg",
+      "bilder": 158
+    },
+    {
+      "ordner": "2013_abend_am_broadway",
+      "titel": "Ein Abend am Broadway",
+      "datum": "2013",
+      "kategorie": "Konzerte",
+      "tags": [],
+      "beschreibung": "Bilder aus dem Konzertjahr 2013.",
+      "cover": "cover.jpg",
+      "bilder": 63
+    }
+  ]
+}

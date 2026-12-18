@@ -1,0 +1,33 @@
+{
+  "titel": "Alphornfestival",
+  "datum": "2018",
+  "kategorie": "Feste",
+  "tags": [
+    "Alphorn"
+  ],
+  "beschreibung": "Bilder vom Alphornfestival 2018.",
+  "detailbild": "cover.jpg",
+  "inhalt": "",
+  "albums": [
+    {
+      "titel": "Bilder",
+      "bilder": [
+        "bilder/Alphornfestival @Frank Drechsel (78).jpg",
+        "bilder/Alphornfestival @Frank Drechsel (88).jpg",
+        "bilder/Alphornfestival @Frank Drechsel (89).jpg",
+        "bilder/Alphornfestival @Frank Drechsel (90).jpg",
+        "bilder/Alphornfestival @Frank Drechsel (91).jpg",
+        "bilder/Alphornfestival @Frank Drechsel (92).jpg",
+        "bilder/Alphornfestival @Frank Drechsel (93).jpg",
+        "bilder/Alphornfestival @Frank Drechsel (94).jpg",
+        "bilder/Alphornfestival @Frank Drechsel (95).jpg",
+        "bilder/Alphornfestival @Frank Drechsel (157).jpg",
+        "bilder/Alphornfestival Weckruf @Frank Drechsel (1) - Kopie.jpg",
+        "bilder/Alphornfestival Weckruf @Frank Drechsel (2).jpg",
+        "bilder/Alphornfestival Weckruf @Frank Drechsel (3) - Kopie.jpg",
+        "bilder/Alphornfestival Weckruf @Frank Drechsel (4).jpg",
+        "bilder/Alphornfestival Weckruf @Frank Drechsel (5).jpg"
+      ]
+    }
+  ]
+}
