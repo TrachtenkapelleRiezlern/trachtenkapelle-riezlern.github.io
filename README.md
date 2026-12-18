@@ -18,7 +18,14 @@ Die Inhalte liegen direkt im Repository – ohne CMS, Framework oder Server.
 ├── kontakt.html                ← Kontakt
 ├── impressum.html              ← Impressum & Datenschutz
 ├── style.css                   ← Globales Stylesheet
-├── main.js                     ← Navigation und dynamisches Laden
+├── js/                         ← ein Modul pro Thema, keine Build-Schritte
+│   ├── layout.js               ← Kopfzeile, Fußzeile, Menü (jede Seite)
+│   ├── slideshow.js            ← Titelbilder der Startseite
+│   ├── termine.js              ← Termine
+│   ├── rueckblicke.js          ← Rückblicke
+│   ├── lightbox.js             ← Großansicht der Rückblick-Fotos
+│   ├── musik.js                ← Musikarchiv
+│   └── util.js                 ← gemeinsame Helfer
 │
 ├── Rueckblicke/                ← Alle vergangenen Ereignisse / Erinnerungen
 │   ├── README.md               ← Anleitung zum Schreiben
@@ -135,7 +142,7 @@ Auf GitHub werden `musik.html` und die PDF-Dateien automatisch neu erzeugt, wenn
 
 ## Lokal testen
 
-Seiten mit JSON-Daten sollten über einen lokalen Webserver geöffnet werden:
+Die Seiten müssen über einen lokalen Webserver geöffnet werden. Per Doppelklick fehlen Menü und Inhalte, weil Browser JavaScript-Module nur über einen Webserver laden:
 
 ```bash
 python3 -m http.server 4175
