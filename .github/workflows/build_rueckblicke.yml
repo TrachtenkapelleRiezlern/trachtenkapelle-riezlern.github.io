@@ -1,0 +1,51 @@
+name: Rückblicke generieren
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Rueckblicke/**'
+      - 'python_scripts/build_rueckblicke.py'
+      - 'python_scripts/compress_bilder.py'
+      - 'python_scripts/requirements.txt'
+      - '.github/workflows/build_rueckblicke.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rueckblicke
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Rückblicke bauen
+        run: |
+          pip install -r python_scripts/requirements.txt
+          python3 python_scripts/compress_bilder.py Rueckblicke
+          python3 python_scripts/build_rueckblicke.py
+
+      - name: Änderungen committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/rueckblicke Rueckblicke
+          if git diff --staged --quiet; then
+            echo "Keine Änderungen – nichts zu committen."
+          else
+            git commit -m "chore: Rückblicke aktualisiert [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

@@ -15,9 +15,8 @@ Bilder, die zu einem vergangenen Ereignis gehören, liegen direkt im jeweiligen 
 ```text
 Rueckblicke/2025_adventskonzert/
 ├── cover.jpg
-├── article/
-├── concert/
-└── albums/
+├── text.md
+└── bilder/
 ```
 
 ## Empfehlungen

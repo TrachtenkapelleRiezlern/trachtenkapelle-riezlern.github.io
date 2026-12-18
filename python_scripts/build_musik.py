@@ -211,7 +211,8 @@ def render_page(mappen_data, generated_at):
 </section>
 
 <div id="site-footer"></div>
-<script src="main.js"></script>
+<script type="module" src="js/layout.js"></script>
+<script type="module" src="js/musik.js"></script>
 </body>
 </html>
 """
