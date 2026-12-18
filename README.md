@@ -149,10 +149,13 @@ http://127.0.0.1:4175/
 
 ## Bilder komprimieren
 
-Große Fotos vor dem Commit komprimieren:
+Große Fotos vor dem Commit verkleinern:
 
 ```bash
+pip install -r python_scripts/requirements.txt
 python3 python_scripts/compress_bilder.py
 ```
 
-Die Originale am besten vorher sichern.
+Das Skript verkleinert in `images/` und `Rueckblicke/` alle Bilder, die breiter als 1920 Pixel sind, und lässt alle anderen unverändert. Es kann also beliebig oft laufen. Die Dateien werden überschrieben, Originale daher vorher sichern.
+
+Bilder unter `Rueckblicke/` verkleinert GitHub nach dem Hochladen auch automatisch.

@@ -15,7 +15,7 @@ Rueckblicke/2026_adventskonzert/
 
 1. Auf dem eigenen Computer einen Ordner anlegen. Der Name beginnt mit dem Jahr und enthält keine Leerzeichen oder Umlaute, z.B. `2026_adventskonzert`.
 2. Die Datei [`_vorlage/text.md`](_vorlage/text.md) hineinkopieren und ausfüllen.
-3. Fotos verkleinern (höchstens 1920 Pixel breit) und in den Unterordner `bilder` legen.
+3. Fotos in den Unterordner `bilder` legen, am besten schon verkleinert (höchstens 1920 Pixel breit). Größere Fotos werden nach dem Hochladen automatisch verkleinert, das Original belegt im Repository aber dauerhaft Platz.
 4. Hier auf GitHub **Add file → Upload files** wählen, den ganzen Ordner ins Fenster ziehen und mit **Commit changes** bestätigen. GitHub nimmt höchstens 100 Dateien auf einmal.
 
 Nach ein paar Minuten ist der Rückblick online. Mehr ist nicht nötig, insbesondere keine Bilderliste. Spätere Änderungen am Text gehen direkt auf GitHub: `text.md` öffnen und auf den Stift klicken.

@@ -7,6 +7,7 @@ on:
     paths:
       - 'Rueckblicke/**'
       - 'python_scripts/build_rueckblicke.py'
+      - 'python_scripts/compress_bilder.py'
       - 'python_scripts/requirements.txt'
       - '.github/workflows/build_rueckblicke.yml'
 
@@ -33,13 +34,14 @@ jobs:
       - name: Rückblicke bauen
         run: |
           pip install -r python_scripts/requirements.txt
+          python3 python_scripts/compress_bilder.py Rueckblicke
           python3 python_scripts/build_rueckblicke.py
 
       - name: Änderungen committen
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/rueckblicke
+          git add data/rueckblicke Rueckblicke
           if git diff --staged --quiet; then
             echo "Keine Änderungen – nichts zu committen."
           else
