@@ -46,6 +46,8 @@ Nach ein paar Minuten ist der Rückblick online. Mehr ist nicht nötig, insbeson
 
 Zwei Fotos direkt untereinander, ohne Leerzeile dazwischen, erscheinen nebeneinander.
 
+Auf größeren Bildschirmen steht das erste Foto rechts neben dem Text, der danach kommt. Alle weiteren Fotos erscheinen in voller Breite.
+
 ## Fotos
 
 - Alle Fotos aus `bilder`, die nicht im Text vorkommen, erscheinen automatisch als Galerie am Ende, sortiert nach Dateiname.

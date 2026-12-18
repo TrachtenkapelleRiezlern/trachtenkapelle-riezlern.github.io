@@ -33,6 +33,7 @@ export function initLightbox() {
 
   return function open(bilder, index) {
     images = bilder;
+    lightbox.classList.toggle('lb-single', images.length === 1);
     show(index);
     lightbox.classList.add('lb-open');
     document.body.style.overflow = 'hidden';

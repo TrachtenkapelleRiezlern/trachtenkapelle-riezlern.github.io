@@ -184,9 +184,8 @@ function renderRueckblickAlbum(album, albumIndex, bare) {
 
   return `
     <section class="rueckblick-detail-block rueckblick-album-block">
-      <div class="section-label">Bilder</div>
       <h2>${escapeHtml(album.titel)}</h2>
-      <p class="rueckblick-detail-muted">${count} Bilder${remaining ? ` · ${ALBUM_PREVIEW} als Vorschau` : ''}</p>
+      ${album.titel === 'Bilder' ? '' : `<p class="rueckblick-detail-muted">${count} Bilder</p>`}
       ${photosHtml}
     </section>`;
 }
@@ -194,7 +193,26 @@ function renderRueckblickAlbum(album, albumIndex, bare) {
 function initRueckblickPhotos(content, albums) {
   const openLightbox = initLightbox();
 
+  // Titelbild und Bilder im Text anklickbar machen (verlinkte Bilder behalten ihren Link).
+  const textImages = [...content.querySelectorAll('.rueckblick-detail-cover, .rueckblick-detail-text img')]
+    .filter(img => !img.closest('a'));
+  textImages.forEach(img => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rueckblick-zoom';
+    button.setAttribute('aria-label', img.alt ? `${img.alt} vergrößern` : 'Bild vergrößern');
+    img.replaceWith(button);
+    button.append(img);
+  });
+
   content.addEventListener('click', e => {
+    const zoom = e.target.closest('.rueckblick-zoom');
+    if (zoom) {
+      const index = textImages.indexOf(zoom.querySelector('img'));
+      openLightbox(textImages.map(img => img.src), index);
+      return;
+    }
+
     const photo = e.target.closest('.rueckblick-photo');
     if (photo) {
       openLightbox(albums[photo.dataset.album].bilder, Number(photo.dataset.index));

@@ -716,9 +716,10 @@ section > .kapellmeisterin-section { max-width: 100%; }
   padding-top: 48px;
 }
 .rueckblick-detail-shell {
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto;
 }
+.rueckblick-detail-header { max-width: none; }
 .rueckblick-detail-header h1 {
   font-family: 'Playfair Display', serif;
   font-size: clamp(2rem, 5vw, 3.4rem);
@@ -756,17 +757,18 @@ section > .kapellmeisterin-section { max-width: 100%; }
   line-height: 1.8;
 }
 .rueckblick-detail-cover {
-  width: 100%;
-  max-height: 560px;
-  object-fit: contain;
   display: block;
+  max-width: 100%;
+  max-height: min(500px, 70vh);
   border-radius: var(--radius);
-  margin: 10px 0 34px;
+  margin: 10px auto 34px;
   box-shadow: 0 12px 34px rgba(0,0,0,0.09);
 }
 .rueckblick-detail-text {
+  display: flow-root; /* schließt umflossene Bilder ein */
   margin-bottom: 42px;
 }
+.artikel-text.rueckblick-detail-text p { max-width: none; }
 .rueckblick-detail-text ul,
 .rueckblick-detail-text ol { margin: 0 0 1.2em 1.4em; }
 .rueckblick-figures {
@@ -780,9 +782,21 @@ section > .kapellmeisterin-section { max-width: 100%; }
 .rueckblick-detail-text p img {
   display: block;
   max-width: 100%;
-  max-height: 80vh;
+  max-height: 570px; /* Querformat (3:2, 4:3) füllt die Spalte, Hochformat bleibt begrenzt */
   margin: 0 auto;
   border-radius: var(--radius);
+}
+/* Bilder im Text, die sich per Klick vergrößern lassen (Button kommt aus rueckblicke.js) */
+.rueckblick-zoom {
+  appearance: none;
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  cursor: zoom-in;
 }
 .rueckblick-figures figcaption {
   margin-top: 8px;
@@ -790,11 +804,22 @@ section > .kapellmeisterin-section { max-width: 100%; }
   font-size: 0.85rem;
   text-align: center;
 }
+/* Auf breiten Bildschirmen fließt der Text um das erste Bild. Alle weiteren Bilder, mehrere
+   nebeneinander und ein Bild ganz am Ende behalten die volle Breite. */
+@media (min-width: 760px) {
+  .rueckblick-figures { clear: both; }
+  .rueckblick-figures:first-of-type:not(:last-child):has(> figure:only-child) {
+    float: right;
+    width: 46%;
+    margin: 0.4em 0 1.2em 28px;
+  }
+  .rueckblick-figures:first-of-type:has(> figure:only-child) + h2 { margin-top: 0; }
+}
 .datelong { display: inline-block; }
 .dateshort { display: none; }
 .rueckblick-detail-block {
   margin-top: 44px;
-  padding-top: 34px;
+  padding: 34px 0 0;
   border-top: 1px solid rgba(45,96,64,0.13);
 }
 .rueckblick-detail-block h2 {
@@ -871,8 +896,8 @@ section > .kapellmeisterin-section { max-width: 100%; }
 #rueckblick-lb-img {
   position: relative;
   z-index: 2;
-  max-width: 92vw;
-  max-height: 92vh;
+  width: 92vw; /* feste Größe, damit auch kleine Fotos den Bildschirm füllen */
+  height: 92vh;
   object-fit: contain;
   border-radius: 4px;
   cursor: zoom-out;
@@ -890,6 +915,8 @@ section > .kapellmeisterin-section { max-width: 100%; }
   border-radius: 8px;
   cursor: pointer;
 }
+#rueckblick-lightbox.lb-single .rueckblick-lb-btn,
+#rueckblick-lightbox.lb-single #rueckblick-lb-counter { display: none; }
 #rueckblick-lb-prev { left: 16px; }
 #rueckblick-lb-next { right: 16px; }
 #rueckblick-lb-close {
