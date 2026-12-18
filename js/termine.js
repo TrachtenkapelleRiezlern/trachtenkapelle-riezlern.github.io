@@ -85,12 +85,7 @@ function renderTerminePage(termine, filter = 'all') {
   if (!container) return;
   document.getElementById('termineLoading')?.remove();
 
-  const filtered = filter === 'all' ? termine : termine.filter(t => {
-    const kat = (t.kategorie || 'sonstiges');
-    // Support both old keys (konzert/prozession/fest) and new keys
-    const aliases = { konzerte:'konzerte', kirchliches:'kirchliches', feste:'feste' };
-    return kat === filter || aliases[kat] === filter;
-  });
+  const filtered = filter === 'all' ? termine : termine.filter(t => t.kategorie === filter);
   container.innerHTML = '';
 
   if (!filtered.length) {
