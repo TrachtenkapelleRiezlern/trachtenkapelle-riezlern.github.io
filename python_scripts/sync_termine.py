@@ -26,7 +26,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -35,6 +35,7 @@ DEFAULT_GID = "0"
 DEFAULT_CSV = ROOT / "data" / "termine.csv"
 TERMINE_DIR = ROOT / "Termine"
 OUTPUT_FILE = TERMINE_DIR / "index.json"
+ICS_FILE = TERMINE_DIR / "termine.ics"
 FOLDER_RE = re.compile(r"^\d{4}_\d{2}_\d{2}_")
 
 KATEGORIE_MAP = {
@@ -69,7 +70,10 @@ def export_url(sheet_id=SHEET_ID, gid=DEFAULT_GID):
 
 
 def read_text_if_exists(path):
-    return path.read_text(encoding="utf-8") if path.exists() else None
+    if not path.exists():
+        return None
+    with open(path, encoding="utf-8", newline="") as f:
+        return f.read()
 
 
 def write_if_changed(path, text, dry_run=False):
@@ -77,7 +81,8 @@ def write_if_changed(path, text, dry_run=False):
     changed = old != text
     if changed and not dry_run:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
     return changed
 
 
@@ -237,6 +242,98 @@ def obsolete_termin_folders():
     ]
 
 
+def ics_escape(text):
+    return (
+        str(text)
+        .replace("\\", "\\\\")
+        .replace("\r\n", "\\n")
+        .replace("\n", "\\n")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+    )
+
+
+def ics_fold_line(line):
+    # RFC 5545: max 75 octets per line, continuation lines start with a single space
+    raw = line.encode("utf-8")
+    if len(raw) <= 75:
+        return line
+    parts = []
+    cur = ""
+    limit = 75
+    for ch in line:
+        if len((cur + ch).encode("utf-8")) > limit:
+            parts.append(cur)
+            cur = " " + ch
+            limit = 75
+        else:
+            cur += ch
+    if cur:
+        parts.append(cur)
+    return "\r\n".join(parts)
+
+
+def build_ics(termine):
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Trachtenkapelle Riezlern//Termine//DE",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Trachtenkapelle Riezlern – Termine",
+        "X-WR-TIMEZONE:Europe/Vienna",
+        "BEGIN:VTIMEZONE",
+        "TZID:Europe/Vienna",
+        "BEGIN:DAYLIGHT",
+        "TZOFFSETFROM:+0100",
+        "TZOFFSETTO:+0200",
+        "TZNAME:CEST",
+        "DTSTART:19700329T020000",
+        "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
+        "END:DAYLIGHT",
+        "BEGIN:STANDARD",
+        "TZOFFSETFROM:+0200",
+        "TZOFFSETTO:+0100",
+        "TZNAME:CET",
+        "DTSTART:19701025T030000",
+        "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU",
+        "END:STANDARD",
+        "END:VTIMEZONE",
+    ]
+
+    for t in termine:
+        datum = t["datum"]
+        d = datetime.strptime(datum, "%Y-%m-%d")
+        uid = f"{t['id']}@trachtenkapelle-riezlern.at"
+        dtstamp = f"{d.strftime('%Y%m%d')}T000000Z"
+
+        lines.append("BEGIN:VEVENT")
+        lines.append(f"UID:{uid}")
+        lines.append(f"DTSTAMP:{dtstamp}")
+
+        uhrzeit = t.get("uhrzeit")
+        if uhrzeit and re.match(r"^\d{1,2}:\d{2}$", uhrzeit):
+            h, m = map(int, uhrzeit.split(":"))
+            start_dt = d.replace(hour=h, minute=m)
+            end_dt = start_dt + timedelta(hours=2)
+            lines.append(f"DTSTART;TZID=Europe/Vienna:{start_dt.strftime('%Y%m%dT%H%M%S')}")
+            lines.append(f"DTEND;TZID=Europe/Vienna:{end_dt.strftime('%Y%m%dT%H%M%S')}")
+        else:
+            next_day = d + timedelta(days=1)
+            lines.append(f"DTSTART;VALUE=DATE:{d.strftime('%Y%m%d')}")
+            lines.append(f"DTEND;VALUE=DATE:{next_day.strftime('%Y%m%d')}")
+
+        lines.append(f"SUMMARY:{ics_escape(t['titel'])}")
+        if t.get("ort"):
+            lines.append(f"LOCATION:{ics_escape(t['ort'])}")
+        if t.get("beschreibung"):
+            lines.append(f"DESCRIPTION:{ics_escape(t['beschreibung'])}")
+        lines.append("END:VEVENT")
+
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(ics_fold_line(line) for line in lines) + "\r\n"
+
+
 def sync_index_from_csv(csv_path, dry_run=False, verbose=False):
     csv_path = Path(csv_path)
     if not csv_path.exists():
@@ -245,7 +342,10 @@ def sync_index_from_csv(csv_path, dry_run=False, verbose=False):
     TERMINE_DIR.mkdir(parents=True, exist_ok=True)
     termine, imported, skipped, errors = parse_termine_from_csv(csv_path, verbose=verbose)
     json_text = json.dumps(termine, ensure_ascii=False, indent=2) + "\n"
-    changed = write_if_changed(OUTPUT_FILE, json_text, dry_run=dry_run)
+    changed_json = write_if_changed(OUTPUT_FILE, json_text, dry_run=dry_run)
+    ics_text = build_ics(termine)
+    changed_ics = write_if_changed(ICS_FILE, ics_text, dry_run=dry_run)
+    changed = changed_json or changed_ics
 
     obsolete = obsolete_termin_folders()
     for folder in obsolete:

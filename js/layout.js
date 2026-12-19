@@ -44,7 +44,7 @@ const FOOTER_HTML = `<footer>
       <ul>
         <li><a href="verein.html">Unser Verein</a></li>
         <li><a href="musikanten.html">Mitglieder</a></li>
-        <li><a href="verein.html#vorstand">Vorstand</a></li>
+        <li><a href="verein.html#vorstandschaft">Vorstand</a></li>
         <li><a href="verein.html#jugend">Jugendarbeit</a></li>
         <li><a href="verein.html#alphorn">Alphorn</a></li>
         <li><a href="geschichte.html">Geschichte</a></li>

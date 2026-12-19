@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /musik.html
+Disallow: /data/
+Disallow: /python_scripts/
+
+Sitemap: https://trachtenkapelle-riezlern.at/sitemap.xml
