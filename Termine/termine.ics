@@ -148,7 +148,7 @@ DTSTART;TZID=Europe/Vienna:20270605T100000
 DTEND;TZID=Europe/Vienna:20270605T120000
 SUMMARY:70 Jahre Landestrachtenverband
 LOCATION:Schnifis
-DESCRIPTION:Trachtenumzug zur Jubliäumsfeier des Landestrachtenverbands
+DESCRIPTION:Trachtenumzug zur Jubiläumsfeier des Landestrachtenverbands
 END:VEVENT
 BEGIN:VEVENT
 UID:2027_06_17_Sommerkonzert@trachtenkapelle-riezlern.at
@@ -165,8 +165,8 @@ DTSTART;TZID=Europe/Vienna:20270626T100000
 DTEND;TZID=Europe/Vienna:20270626T120000
 SUMMARY:Musik in Bewegung
 LOCATION:ImmoAgentur Stadion\, Bregenz
-DESCRIPTION:Marschmusikwettbewerb "Musik in Bewegung"" im ImmoAgentur Stadi
- on in Bregenz"
+DESCRIPTION:Marschmusikwettbewerb "Musik in Bewegung" im ImmoAgentur Stadio
+ n in Bregenz
 END:VEVENT
 BEGIN:VEVENT
 UID:2027_07_01_Sommerkonzert@trachtenkapelle-riezlern.at

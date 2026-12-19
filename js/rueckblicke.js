@@ -36,9 +36,12 @@ function rueckblickHomeCard(item) {
   const href = `rueckblick.html?id=${encodeURIComponent(item.ordner)}`;
   const tagHtml = renderRueckblickTags(rueckblickTagList(item).slice(0, 2));
 
-  const title = item.titel.replace(/\s\d\d\d\d\s?/g, ' ');
-  const date = new Date(item.datum);
-  const datePill = `${MONTH_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+  const title = item.titel.replace(/\s\d\d\d\d\s?/g, ' ').trim();
+  let datePill = item.datum || 'Archiv';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(datePill)) {
+    const date = new Date(`${datePill}T00:00:00`);
+    datePill = `${MONTH_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+  }
 
   return `
     <a href="${escapeHtml(href)}" class="g-item g-item-rueckblick">
@@ -48,7 +51,7 @@ function rueckblickHomeCard(item) {
         <div class="g-rueckblick-card">
           <h3>${escapeHtml(title)}</h3>
           <div class="g-rueckblick-meta">
-            <span>${datePill}</span>
+            <span>${escapeHtml(datePill)}</span>
             ${tagHtml}
           </div>
         </div>

@@ -103,22 +103,25 @@ function renderTerminePage(termine, filter = 'all') {
     card.className = 'termin-card' + (idx >= TERMINE_INITIAL ? ' termin-hidden' : '');
     card.id = terminElementId(t);
     card.tabIndex = -1;
+    const beschreibungKurz = t.beschreibung
+      ? `${t.beschreibung.substring(0, 160)}${t.beschreibung.length > 160 ? '…' : ''}`
+      : '';
     card.innerHTML = `
       <div class="tc-date"><div class="tc-day">${day}</div><div class="tc-month">${month}</div></div>
       <div class="tc-info">
-        <div class="tc-title">${t.titel}</div>
+        <div class="tc-title">${escapeHtml(t.titel)}</div>
         <div class="tc-meta">
           ${weekday}, ${day}. ${monthLong} ${year}
-          ${t.uhrzeit ? ' · ' + time : ''}
-          ${t.ort     ? ' · ' + t.ort  : ''}
+          ${t.uhrzeit ? ' · ' + escapeHtml(time) : ''}
+          ${t.ort     ? ' · ' + escapeHtml(t.ort)  : ''}
           ${t.ort     ? renderTerminLocationLink(t.ort) : ''}
         </div>
-        ${t.beschreibung ? `<div class="tc-desc">${t.beschreibung.substring(0,160)}${t.beschreibung.length>160?'…':''}</div>` : ''}
-        ${t.eintritt    ? `<div class="tc-eintritt">🎟 Eintritt: ${t.eintritt}</div>` : ''}
+        ${beschreibungKurz ? `<div class="tc-desc">${escapeHtml(beschreibungKurz)}</div>` : ''}
+        ${t.eintritt    ? `<div class="tc-eintritt">🎟 Eintritt: ${escapeHtml(t.eintritt)}</div>` : ''}
       </div>
       <div class="tc-right">
-        ${bild ? `<img class="tc-img" src="${bild}" alt="${t.titel}" loading="lazy" />` : ''}
-        <span class="tc-badge">${kat}</span>
+        ${bild ? `<img class="tc-img" src="${escapeHtml(bild)}" alt="${escapeHtml(t.titel)}" loading="lazy" />` : ''}
+        <span class="tc-badge">${escapeHtml(kat)}</span>
       </div>`;
     container.appendChild(card);
   });

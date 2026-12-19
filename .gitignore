@@ -1,3 +1,5 @@
 .DS_Store
 python_scripts/pdfcreator/tabler.pdf
 .venv/
+__pycache__/
+*.pyc

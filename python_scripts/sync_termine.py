@@ -166,6 +166,7 @@ def read_csv_rows(csv_path):
         f.seek(0)
         try:
             dialect = csv.Sniffer().sniff(sample, delimiters=";,")
+            dialect.doublequote = True
         except csv.Error:
             dialect = csv.excel
             dialect.delimiter = ";"

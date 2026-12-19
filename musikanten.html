@@ -4,8 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Musikantinnen & Musikanten – Trachtenkapelle Riezlern</title>
-  <meta name="description" content="Trachtenkapelle Riezlern – Blasmusik aus dem Kleinwalsertal seit 1816." />
+  <meta name="description" content="Unsere Kapellmeisterin und alle Register der Trachtenkapelle Riezlern – über 50 aktive Musikantinnen und Musikanten." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_AT" />
+  <meta property="og:site_name" content="Trachtenkapelle Riezlern" />
+  <meta property="og:title" content="Musikantinnen & Musikanten – Trachtenkapelle Riezlern" />
+  <meta property="og:description" content="Unsere Kapellmeisterin und alle Register der Trachtenkapelle Riezlern – über 50 aktive Musikantinnen und Musikanten." />
+  <meta property="og:url" content="https://trachtenkapelle-riezlern.at/musikanten.html" />
+  <meta property="og:image" content="https://trachtenkapelle-riezlern.at/images/hero/gruppe.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
 </head>
 <body>
 <div id="site-header"></div>
@@ -32,7 +42,7 @@
       <div class="kapellmeisterin-text">
         <div class="section-label">Kapellmeisterin</div>
         <h2 class="section-title" style="margin-bottom:16px;">Katrin Berchtold</h2>
-        <p class="about-text">Unsere Kapellmeisterin versteht es, wie man jung und alt! Sie findet immer genau die richtigen Musikstücke die für unser Jahreskonzert oder auch die Sommerkonzerte bestens geeignet sind – die uns aber auch mal auf die Probe stellen. Der Spaß kommt aber auch dann nie zu kurz. Danke für deinen unermüdlichen Einsatz!</p>
+        <p class="about-text">Unsere Kapellmeisterin versteht es, Jung und Alt für die Musik zu begeistern! Sie findet immer genau die richtigen Musikstücke, die für unser Jahreskonzert oder auch die Sommerkonzerte bestens geeignet sind – die uns aber auch mal auf die Probe stellen. Der Spaß kommt aber auch dann nie zu kurz. Danke für deinen unermüdlichen Einsatz!</p>
         <p class="about-text" style="font-style:italic;color:var(--text-mid);font-size:0.88rem;">PS: &#x201E;How to train your Dragon&#x201C; ist eins ihrer Lieblingslieder – oder denkt sie sich das über uns, wie sie uns am besten bändigen kann?</p>
       </div>
     </div>
@@ -176,7 +186,7 @@
     <div class="register-title">${titel} <span class="register-count">(${mitglieder.length})</span></div>
     
     <div class="register-foto-wrap">
-      <img src="${bild}" alt="Register Posaune" class="register-foto" loading="lazy"
+      <img src="${bild}" alt="Register ${titel}" class="register-foto" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
       <div class="register-foto-placeholder" style="display:none;">
         <span>&#9836;</span><p>Foto folgt</p>
