@@ -36,7 +36,7 @@ const HEADER_HTML = `<nav>
 const FOOTER_HTML = `<footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <div class="footer-brand-name">Trachtenkapelle Riezlern e.V.</div>
+      <div class="footer-brand-name">Trachtenkapelle Riezlern</div>
       <p>Die erste Kapelle des Kleinwalsertals – seit über 200 Jahren Musik, Gemeinschaft und Tradition in Riezlern, Vorarlberg.</p>
     </div>
     <div class="footer-col">
@@ -61,8 +61,8 @@ const FOOTER_HTML = `<footer>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 Trachtenkapelle Riezlern e.V. · Riezlern, Kleinwalsertal</span>
-    <span><a href="musik.html">Musikarchiv</a> · <a href="kontakt.html">Kontakt</a> · <a href="impressum.html">Impressum</a></span>
+    <span>© 2026 Trachtenkapelle Riezlern · Riezlern, Kleinwalsertal</span>
+    <span><a href="musik.html">Musikarchiv</a> · <a href="kontakt.html">Kontakt</a> · <a href="impressum.html">Impressum &amp; Datenschutz</a></span>
   </div>
 </footer>`;
 

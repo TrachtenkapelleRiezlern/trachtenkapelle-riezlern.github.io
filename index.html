@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Startseite – Trachtenkapelle Riezlern</title>
   <meta name="description" content="Trachtenkapelle Riezlern – Blasmusik aus dem Kleinwalsertal seit 1816." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/svg+xml" href="images/icon.png" />
 </head>
@@ -84,10 +81,16 @@
       @trachtenkapelle_riezlern
     </a>
   </div>
-  <div class="insta-embed-wrap">
-    <iframe src="https://www.instagram.com/trachtenkapelle_riezlern/embed"
-      frameborder="0" scrolling="no" allowtransparency="true"
-      title="Instagram @trachtenkapelle_riezlern"></iframe>
+  <div class="insta-embed-wrap" id="instaEmbedWrap" data-embed-src="https://www.instagram.com/trachtenkapelle_riezlern/embed">
+    <div class="insta-consent">
+      <svg class="insta-consent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      <h3>Instagram-Beiträge anzeigen</h3>
+      <p>Zum Laden des Instagram-Feeds wird eine Verbindung zu Servern von Meta Platforms Ireland Ltd. hergestellt. Dabei werden Daten (u.&nbsp;a. deine IP-Adresse) übertragen und es können Cookies gesetzt werden. Mehr dazu unter <a href="impressum.html#datenschutz">Impressum &amp; Datenschutz</a>.</p>
+      <button type="button" class="btn btn-primary insta-consent-btn" id="instaLoadBtn">Instagram-Feed laden</button>
+    </div>
   </div>
   <div class="insta-cta">
     <a href="https://www.instagram.com/trachtenkapelle_riezlern/" target="_blank" rel="noopener" class="btn-insta">
@@ -147,5 +150,6 @@
 <script type="module" src="js/slideshow.js"></script>
 <script type="module" src="js/termine.js"></script>
 <script type="module" src="js/rueckblicke.js"></script>
+<script type="module" src="js/instagram.js"></script>
 </body>
 </html>
